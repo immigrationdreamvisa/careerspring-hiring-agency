@@ -104,7 +104,9 @@ export type PageView =
   | 'applications'
   | 'hire-talent'
   | 'industries'
-  | 'about';
+  | 'about'
+  | 'career'
+  | 'verify-offer';
 
 export interface ServiceDetail {
   id: string;

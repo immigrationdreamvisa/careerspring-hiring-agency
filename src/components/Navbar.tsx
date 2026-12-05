@@ -16,6 +16,7 @@ import {
   Briefcase,
   ArrowRight,
   FileText,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -69,8 +70,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
 
   const navLinks: { label: string; page: PageView; index: string; badge?: string }[] = [
     { label: 'Explore Jobs', page: 'jobs', index: '01', badge: '111 Roles' },
-    { label: 'Sector Practices', page: 'industries', index: '02' },
-    { label: 'About Our Firm', page: 'about', index: '03' },
+    { label: 'Careers', page: 'career', index: '02' },
+    { label: 'Verify Offer', page: 'verify-offer', index: '03' },
+    { label: 'Sector Practices', page: 'industries', index: '04' },
+    { label: 'About Our Firm', page: 'about', index: '05' },
   ];
 
   const handleNavClick = (page: PageView) => {
@@ -182,6 +185,33 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
                     )}
                   </button>
                 </div>
+
+                {/* Careers */}
+                <button
+                  onClick={() => handleNavClick('career')}
+                  className={`transition-colors whitespace-nowrap relative py-2 hover:text-slate-900 cursor-pointer ${
+                    currentPage === 'career' ? 'text-slate-900 font-bold' : 'text-slate-600'
+                  }`}
+                >
+                  <span>Careers</span>
+                  {currentPage === 'career' && (
+                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-slate-900" />
+                  )}
+                </button>
+
+                {/* Verify Offer */}
+                <button
+                  onClick={() => handleNavClick('verify-offer')}
+                  className={`transition-colors whitespace-nowrap relative py-2 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer ${
+                    currentPage === 'verify-offer' ? 'text-slate-900 font-bold' : 'text-slate-600'
+                  }`}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Verify Offer</span>
+                  {currentPage === 'verify-offer' && (
+                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-slate-900" />
+                  )}
+                </button>
 
                 {/* Sector Practices */}
                 <button

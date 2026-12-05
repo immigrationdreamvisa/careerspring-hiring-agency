@@ -17,6 +17,8 @@ import { HireTalentPage } from './pages/HireTalentPage.tsx';
 import { IndustriesPage } from './pages/IndustriesPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ApplicationsPage } from './pages/ApplicationsPage.tsx';
+import { CareerPage } from './pages/CareerPage.tsx';
+import { VerifyOfferPage } from './pages/VerifyOfferPage.tsx';
 
 function MainLayout() {
   const [currentPage, setCurrentPage] = useState<PageView>('home');
@@ -47,13 +49,20 @@ function MainLayout() {
   useEffect(() => {
     loadFeaturedJobs();
 
-    // Check if shared role link was visited (?jobId=...)
+    // Check if shared role link or direct page query/path was visited
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const sharedJobId = urlParams.get('jobId');
+      const pageParam = urlParams.get('page');
+      const pathname = window.location.pathname.toLowerCase();
+
       if (sharedJobId) {
         setSelectedJobId(sharedJobId);
         setCurrentPage('job-details');
+      } else if (pageParam === 'career' || pathname === '/career' || pathname === '/careers') {
+        setCurrentPage('career');
+      } else if (pageParam === 'verify-offer' || pathname === '/verify-offer') {
+        setCurrentPage('verify-offer');
       }
     } catch (e) {
       // Ignore if URLSearchParams not available
@@ -137,6 +146,19 @@ function MainLayout() {
 
         {currentPage === 'about' && (
           <AboutPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'career' && (
+          <CareerPage
+            onNavigate={handleNavigate}
+            featuredJobs={featuredJobs}
+            onOpenJobDetails={handleOpenJobDetails}
+            onOpenApplyModal={handleOpenApplyModal}
+          />
+        )}
+
+        {currentPage === 'verify-offer' && (
+          <VerifyOfferPage onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'applications' && (
